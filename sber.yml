@@ -1,0 +1,21 @@
+name: Public_RDP_Server
+on: workflow_dispatch # للتشغيل يدوياً بضغطة زر
+
+jobs:
+  run-server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: الاتصال بشبكة تيل سكيل
+        uses: tailscale/github-action@v2
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+
+      - name: تجهيز الواجهة الرسومية
+        run: |
+          sudo apt update
+          sudo apt install -y xfce4 xfce4-goodies tightvncserver
+          vncserver :1 -geometry 1280x720 -depth 24
+          
+      - name: إبقاء السيرفر حياً لـ 12 ساعة
+        run: sleep 43200
+        
